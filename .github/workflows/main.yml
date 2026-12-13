@@ -5,4 +5,6 @@ jobs:
   runs-on: ubuntu-latest     
   steps:       
    - name: hi hello         
-     run: echo "hello, github actions!" 
+     run: echo "this is devops actions"
+   - name: multistep hello
+     run: echo "this is a multistep command"
