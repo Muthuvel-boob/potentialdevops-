@@ -1,4 +1,4 @@
-name: multi-job
+name: multi-jobs
 on:
  pull_request:
    types: [opened, reopened, synchronize]
