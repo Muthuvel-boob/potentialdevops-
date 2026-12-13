@@ -1,10 +1,10 @@
-name: multi-job
+name: test
 on:
  pull_request:
    types: [opened, reopened, synchronize]
 jobs: 
- build:     
+ test:     
   runs-on: ubuntu-latest     
   steps:       
-   - name: build     
-     run: echo build successfully
+   - name: test     
+     run: echo test successfully
