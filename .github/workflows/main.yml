@@ -1,10 +1,13 @@
-name: hello workflow 
+name: multi-job
 on: push
 jobs: 
- say-hello:     
+ build:     
   runs-on: ubuntu-latest     
   steps:       
-   - name: clone the repository
-     uses: actions/checkout@v7
-   - name: print a message       
-     run: echo successfully clone the repository
+   - name: build     
+     run: echo successfully build
+ test:     
+  runs-on: ubuntu-latest     
+  steps:       
+   - name: test     
+     run: echo successfully test
