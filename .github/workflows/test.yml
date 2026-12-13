@@ -1,0 +1,10 @@
+name: test
+on:
+ pull_request:
+   types: [opened, reopened, synchronize]
+jobs: 
+ test:  
+  runs-on: ubuntu-latest     
+  steps:       
+   - name: test     
+     run: echo test successfully
