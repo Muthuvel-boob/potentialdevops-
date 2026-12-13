@@ -1,10 +1,10 @@
 name: hello workflow 
-on: push 
+on: push
 jobs: 
  say-hello:     
   runs-on: ubuntu-latest     
   steps:       
-   - name: hi hello         
-     run: echo "this is devops actions"
-   - name: multistep hello
-     run: echo "this is a multistep command"
+   - name: print message         
+     run: |
+      echo "this is devops actions"
+      echo "multiline comamnd"
