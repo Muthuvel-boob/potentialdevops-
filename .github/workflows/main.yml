@@ -8,19 +8,3 @@ jobs:
   steps:       
    - name: build     
      run: echo build successfully
- test:
-  needs: build     
-  runs-on: ubuntu-latest     
-  steps:       
-   - name: test     
-     run: echo test successfully
- push:    
-  runs-on: ubuntu-latest     
-  steps:       
-   - name: push     
-     run: echo push successfully
- deploy:     
-  runs-on: ubuntu-latest     
-  steps:       
-   - name: deploy     
-     run: echo deploy successfully
