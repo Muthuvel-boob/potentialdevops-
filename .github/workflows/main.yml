@@ -1,4 +1,4 @@
-name: multi-job
+name: multi-job-test
 on: push
 jobs: 
  build:     
@@ -12,14 +12,12 @@ jobs:
   steps:       
    - name: test     
      run: echo test successfully
- push:
-  needs: test     
+ push:    
   runs-on: ubuntu-latest     
   steps:       
    - name: push     
      run: echo push successfully
- deploy:
-  needs: push     
+ deploy:     
   runs-on: ubuntu-latest     
   steps:       
    - name: deploy     
