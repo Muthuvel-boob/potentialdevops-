@@ -1,10 +1,10 @@
 name: hello workflow 
-on: workflow_dispatch
+on: push
 jobs: 
  say-hello:     
   runs-on: ubuntu-latest     
   steps:       
-   - name: print message         
-     run: |
-      echo "this is devops actions"
-      echo "multiline comamnd"
+   - name: clone the repository
+     uses: actions/checkout@v7
+   - name: print a message       
+     run: echo successfully clone the repository
