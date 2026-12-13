@@ -1,5 +1,7 @@
-name: multi-job-test
-on: push
+name: multi-job
+on:
+ pull_request:
+   types: [opened, reopened, synchronize]
 jobs: 
  build:     
   runs-on: ubuntu-latest     
