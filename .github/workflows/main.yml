@@ -12,4 +12,4 @@ jobs:
   runs-on: ubuntu-latest     
   steps:       
    - name: deploy     
-     run: echo deploy successfully
+     run: echo deploys successfully
