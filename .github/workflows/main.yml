@@ -19,4 +19,4 @@ jobs:
    - name: deploy
      env:
        course: Devops
-     run: echo course name is $course
+     run: echo course name is $course ${{AWS_ACCESS_KEY}} & ${{AWS_SECRET_KEY}}
