@@ -4,8 +4,8 @@ jobs:
  build:     
   runs-on: ubuntu-latest     
   steps:       
-   - name: cancel workflow
-     uses: action-pack/cancel@v6 
+   - name: build
+     run: build sucessful
  deploy:   
   if: github.ref == 'ref/heads/feature'
   needs: build  
