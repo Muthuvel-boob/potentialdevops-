@@ -10,7 +10,7 @@ jobs:
      run: actions/checkout@v7
 
    - name: build docker image
-     run: docker build -t $IMAGE_NAME:v${{github.run_number}}
+     run: docker build -t $IMAGE_NAME:v${{github.run_number}} .
 
    - name: start container
      run: docker run -d --name app-test 80:80 $IMAGE_NAME:v${{github.run_number}}
