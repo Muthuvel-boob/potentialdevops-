@@ -6,12 +6,12 @@ jobs:
  build:     
   runs-on: ubuntu-latest    
   env:
-       trainer: akshaya 
+      trainer: akshaya 
   steps:       
    - name: hello variable
      run: |
       echo this is $topic
-      echotrainer name is $trainer
+      echo trainer name is $trainer
  deploy:   
   needs: build  
   runs-on: ubuntu-latest     
