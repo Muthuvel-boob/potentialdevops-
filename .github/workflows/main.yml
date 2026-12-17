@@ -11,7 +11,7 @@ jobs:
    - name: hello variable
      run: |
       echo this is $topic
-      echo trainer name is $trainer
+      echo trainer name is $trainer $github_repository $github_actions
  deploy:   
   needs: build  
   runs-on: ubuntu-latest     
