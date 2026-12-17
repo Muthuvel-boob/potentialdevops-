@@ -1,22 +1,25 @@
-name: secrets variable
+name: ci
 on: push
-env: 
-     topic: gh-variable
+env:
+   IMAGE_NAME: cmuthuvel/actions-ci
 jobs: 
  build:     
   runs-on: ubuntu-latest    
-  env:
-      trainer: akshaya 
   steps:       
-   - name: hello variable
+   - name: create the repo
+     run: actions/checkout@v7
+
+   - name: build docker image
+     run: docker build -t $IMAGE_NAME:v${{github.run_number}} .
+
+   - name: start container
+     run: docker run -d --name app-test 80:80 $IMAGE_NAME:v${{github.run_number}}
+
+   - name: health check
      run: |
-      echo this is $topic
-      echo trainer name is $trainer $GITHUB_REPOSITORY $GITHUB_ACTIONS
- deploy:   
-  needs: build  
-  runs-on: ubuntu-latest     
-  steps:       
-   - name: deploy
-     env:
-       course: Devops
-     run: echo ${{secrets.AWS_ACCESS_KEY}} & echo ${{secrets.AWS_SECRET_KEY}}
+      sleep 10
+      curl --fail http://localhost:80
+
+   - name: login to docker hub
+     run: |
+       echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u ${{ secrets.DOCKER_USERNAME }} --password -stdin
