@@ -19,4 +19,4 @@ jobs:
    - name: deploy
      env:
        course: Devops
-     run: echo ${{secrets.AWS_ACCESS_KEY}} & echo ${{secretsAWS_SECRET_KEY}}
+     run: echo ${{secrets.AWS_ACCESS_KEY}} & echo ${{secrets.AWS_SECRET_KEY}}
