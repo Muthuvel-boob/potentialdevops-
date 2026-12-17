@@ -21,5 +21,5 @@ jobs:
      uses: actions/download-artifact@v7
      with:
       name: build file
-   - name: read file content
-     run: cat output/sample.txt
+   - name: read file contents
+     run: cat sample.txt
