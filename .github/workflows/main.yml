@@ -1,15 +1,25 @@
-name: multi-job-test
+name: artifact workflow
 on: push
 jobs: 
  build:     
   runs-on: ubuntu-latest     
   steps:       
-   - name: build
-     run: build sucessful
+   - name: create sample file
+     run: |
+      mkdir output
+      echo "Hello artifact" > output/sample.txt
+   - name: upload artifact
+    uses: actions/upload-artifact@v7
+    with:
+     name: build file
+     path: output/
  deploy:   
-  if: github.ref == 'ref/heads/feature'
   needs: build  
   runs-on: ubuntu-latest     
   steps:       
-   - name: deploys     
-     run: echo deploys successfully
+   - name: download artifact
+     uses: actions/download-artifact@v7
+     with:
+      name: build file
+   - name: read file content
+     run: cat output/sample.txt
