@@ -6,9 +6,10 @@ jobs:
   steps:       
    - name: build     
      run: echo build successfully
- test:   
+ deploy:   
+  if: github.ref == 'ref/heads/feature'
   needs: build  
   runs-on: ubuntu-latest     
   steps:       
-   - name: test     
-     run: echo tests successfully
+   - name: deploy     
+     run: echo deploy successfully
