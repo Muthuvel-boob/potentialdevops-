@@ -1,25 +1,22 @@
-name: artifact workflow
+name: variable workflow
 on: push
+env: 
+     topic: gh-variable
 jobs: 
  build:     
-  runs-on: ubuntu-latest     
+  runs-on: ubuntu-latest    
+  env:
+       trainer: akshaya 
   steps:       
-   - name: create sample file
+   - name: hello variable
      run: |
-      mkdir output
-      echo "Hello artifact" > output/sample.txt
-   - name: upload artifact
-     uses: actions/upload-artifact@v7
-     with:
-      name: build file
-      path: output/
+      echo this is $topic
+      echotrainer name is $trainer
  deploy:   
   needs: build  
   runs-on: ubuntu-latest     
   steps:       
-   - name: download artifact
-     uses: actions/download-artifact@v7
-     with:
-      name: build file
-   - name: read file contents
-     run: cat sample.txt
+   - name: deploy
+     env:
+       course: Devops
+     run: echo course name is $course
