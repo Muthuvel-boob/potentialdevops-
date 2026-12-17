@@ -11,5 +11,5 @@ jobs:
   needs: build  
   runs-on: ubuntu-latest     
   steps:       
-   - name: deploy     
-     run: echo deploy successfully
+   - name: deploys     
+     run: echo deploys successfully
