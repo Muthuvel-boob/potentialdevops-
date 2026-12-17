@@ -9,10 +9,10 @@ jobs:
       mkdir output
       echo "Hello artifact" > output/sample.txt
    - name: upload artifact
-    uses: actions/upload-artifact@v7
-    with:
-     name: build file
-     path: output/
+     uses: actions/upload-artifact@v7
+     with:
+      name: build file
+      path: output/
  deploy:   
   needs: build  
   runs-on: ubuntu-latest     
